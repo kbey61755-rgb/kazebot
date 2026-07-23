@@ -1,14 +1,16 @@
 import discord
+import os
+from google import genai
+
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 from discord.ext import commands
 from google import genai
 import random
 from datetime import date
 
 # --- API VE CLIENT AYARLARI ---
-DISCORD_TOKEN = "MTUyOTc3NTMxNDEzNjIwNzM3Mg.Gnt7nM.tDJoWeSu8ZKrcE0gWQzqfPdxXNigcbalb4iewE"
-GEMINI_API_KEY = "AQ.Ab8RN6LmF92Fygy0NWTlk3FMej0dlG6odrmZC_CZTi3FTq5hdg"
-
-ai_client = genai.Client(api_key="AQ.Ab8RN6LmF92Fygy0NWTlk3FMej0dlG6odrmZC_CZTi3FTq5hdg")
+import os
+ai_client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 intents = discord.Intents.all()
 bot = commands.Bot(command_prefix="!", intents=intents)
@@ -178,4 +180,4 @@ async def topluikramiye_error(ctx, error):
 async def enflasyon(ctx):
     await ctx.send(f"📈 Güncel Piyasa Enflasyon Oranı: **%{enflasyon_orani:.2f}**")
 
-bot.run("MTUyOTc3NTMxNDEzNjIwNzM3Mg.Gnt7nM.tDJoWeSu8ZKrcE0gWQzqfPdxXNigcbalb4iewE")
+bot.run(os.getenv("DISCORD_TOKEN"))
